@@ -1,0 +1,217 @@
+/* ================= CSS VARIABLES ================= */
+:root {
+  --abah-blue: #004a8e;
+  --abah-dark: #003666;
+  --abah-green: #2ca44f;
+  --abah-gold: #f4c300;
+  --abah-red: #ce1111;
+  --bg-gray: #f4f4f4;
+  --text-dark: #222;
+}
+
+/* ================= RESET & BASE ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box !important;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-gray);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+a { 
+  text-decoration: none !important; 
+  color: inherit !important; 
+  transition: 0.3s;
+}
+
+ul { list-style: none; }
+
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ================= TOPBAR STYLING - POSISI BARU ================= */
+.top-bar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 8px 0;
+}
+
+.flex-row-center {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between; /* Menjaga jarak antar 3 grup */
+}
+
+/* KIRI: Menu */
+.top-left-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1; /* Memberi ruang agar seimbang */
+}
+
+/* TENGAH: Search */
+.top-center-search {
+  display: flex;
+  justify-content: center;
+  flex: 2; /* Search box lebih lebar di tengah */
+}
+
+.search-pill-container {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  padding: 2px 2px 2px 15px;
+  width: 100%;
+  max-width: 350px; /* Batas lebar search tengah */
+}
+
+/* KANAN: Tombol */
+.top-right-group {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex: 1; /* Memberi ruang agar seimbang */
+}
+
+/* Komponen Visual Tambahan */
+.menu-circle-icon {
+  background: var(--abah-blue);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-label { font-weight: 800; color: #444; font-size: 14px; }
+
+.btn-blue-pill {
+  background: var(--abah-blue);
+  color: #fff !important;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+  border: none;
+}
+
+.btn-outline-pill {
+  color: var(--abah-blue) !important;
+  border: 1.5px solid var(--abah-blue);
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.search-pill-input { border: none; outline: none; width: 100%; font-size: 13px; }
+
+.search-pill-button {
+  background: var(--abah-blue);
+  border: none;
+  width: 34px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= LOGO SECTION ================= */
+.logo-flex-wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 15px;
+}
+.logo-rounded { border-radius: 50%; }
+
+/* ================= LOGO SECTION ================= */
+.logo-section { padding: 25px 0; background: #fff; }
+
+.logo-flex-wrapper { 
+  display: flex !important; 
+  flex-direction: row !important; /* WAJIB: Kunci sejajar horisontal */
+  align-items: center !important; 
+  justify-content: flex-start !important; 
+  gap: 20px; 
+  width: fit-content;
+}
+
+.logo-rounded { border-radius: 50%; flex-shrink: 0; }
+
+.logo-text-box {
+  display: flex !important;
+  flex-direction: column !important;
+  text-align: left;
+}
+
+.main-logo-title { 
+  font-size: 34px; 
+  font-weight: 900; 
+  color: var(--abah-blue); 
+  margin: 0; 
+  line-height: 1; 
+  font-style: italic;
+  letter-spacing: -1px;
+}
+
+.main-logo-title .green { color: var(--abah-green); }
+.main-logo-title .gray { color: #ccc; font-weight: 300; }
+
+.tagline {
+  font-size: 14px;
+  color: #666;
+  margin: 4px 0 0 0;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ================= NAVBAR & LAYOUT ================= */
+.main-nav { 
+  background: var(--abah-blue); 
+  border-bottom: 3px solid var(--abah-gold); 
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-menu-list { display: flex !important; overflow-x: auto; scrollbar-width: none; }
+.nav-menu-list::-webkit-scrollbar { display: none; }
+
+.nav-anchor { 
+  display: flex; 
+  align-items: center; 
+  height: 48px; 
+  padding: 0 20px; 
+  color: #fff !important; 
+  font-weight: 700; 
+  font-size: 13px; 
+  white-space: nowrap; 
+  text-transform: uppercase;
+}
+.nav-anchor:hover { background: var(--abah-gold) !important; color: #004a8e !important; }
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 30px;
+  margin-top: 25px;
+}
