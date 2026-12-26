@@ -51,7 +51,13 @@ export default {
         ],
       },
       // Logika agar Sub-Kategori hanya muncul jika Kategori Induk yang sesuai dipilih
-      hidden: ({ document }: any) => 
+      validation: (Rule: any) => Rule.custom((value: string | undefined, context: any) => {
+        if (!value) return true;
+        const parent = context.document?.category;
+        const allowed = parent === "quran-hadits" ? ["quran", "hadits"] : parent === "adab-fawaid" ? ["adab", "fawaid"] : [];
+        return !allowed.length || allowed.includes(value) || "Pilih sub-kategori yang sesuai kategori induk atau kosongkan.";
+      }),
+      hidden: ({ document }: any) =>
         !['quran-hadits', 'adab-fawaid'].includes(document?.category)
     },
     {
@@ -70,13 +76,16 @@ export default {
       name: 'publishedAt',
       title: 'Tanggal Terbit',
       type: 'datetime',
-      initialValue: (new Date()).toISOString(),
+      initialValue: () => new Date().toISOString(),
     },
     {
       name: 'body',
       title: 'Isi Konten',
       type: 'array',
-      of: [{ type: 'block' }], 
+      of: [{ type: 'block' }, { type: 'image', options: { hotspot: true }, fields: [
+        { name: 'alt', type: 'string', title: 'Teks alternatif' },
+        { name: 'caption', type: 'string', title: 'Keterangan gambar' },
+      ] }],
     },
     {
       name: 'attachment',

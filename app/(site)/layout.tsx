@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Amiri } from "next/font/google"; // Import Inter untuk teks latin, Amiri untuk Arab
+import "@fontsource-variable/inter";
+import "@fontsource/amiri/400.css";
+import "@fontsource/amiri/700.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-// 1. Konfigurasi Font Latin (Inter)
-const inter = Inter({ 
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-// 2. Konfigurasi Font Arab (Amiri)
-const amiri = Amiri({
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  variable: "--font-amiri", // Kita simpan di CSS variable agar bisa dipanggil di mana saja
-});
-
 export const metadata: Metadata = {
-  title: "Abah Saif - Menggali Ilmu, Membuka Cahaya",
+  title: { default: "Abah Saif - Menggali Ilmu, Membuka Cahaya", template: "%s | Abah Saif" },
+  metadataBase: new URL("https://abahsaif.web.id"),
   description: "Wadah edukasi dan literasi Islam yang menyajikan konten murni, menyejukkan, dan mencerahkan.",
 };
 
@@ -28,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${inter.variable} ${amiri.variable}`}>
+    <html lang="id" >
       <body 
         className="antialiased" 
         style={{ 
@@ -40,9 +30,9 @@ export default function RootLayout({
       >
         <Header />
         
-        <main style={{ flex: 1 }}>
+        <div style={{ flex: 1 }}>
           {children}
-        </main>
+        </div>
 
         <Footer />
       </body>

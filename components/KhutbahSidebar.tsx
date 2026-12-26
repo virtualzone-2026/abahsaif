@@ -1,3 +1,4 @@
+import { postHref, formatDate, categoryTitle } from "@/lib/site-content";
 // components/KhutbahSidebar.tsx
 import Link from "next/link";
 
@@ -19,14 +20,14 @@ export default function KhutbahSidebar({ articles = [] }: { articles?: any[] }) 
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         {articles.map((item) => (
-          <Link 
-            key={item._id} 
-            href={`/khutbah/${item.slug}`} 
+          <Link
+            key={item._id}
+            href={postHref(item)}
             style={{ textDecoration: 'none', color: 'inherit' }}
           >
             <h3 style={{ fontSize: '15px', margin: '0 0 5px 0' }}>{item.title}</h3>
             <span style={{ fontSize: '11px', opacity: 0.6 }}>
-              {new Date(item.publishedAt).toLocaleDateString('id-ID')}
+              {formatDate(item.publishedAt)}
             </span>
           </Link>
         ))}

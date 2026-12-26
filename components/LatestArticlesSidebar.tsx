@@ -1,3 +1,4 @@
+import { postHref, formatDate, categoryTitle } from "@/lib/site-content";
 import Link from "next/link";
 import { getArticlePosts } from "@/lib/sanity.query";
 
@@ -6,10 +7,10 @@ export default async function LatestArticlesSidebar() {
   const articles = await getArticlePosts();
 
   return (
-    <div style={{ 
-      background: '#003d71', 
-      borderRadius: '12px', 
-      padding: '25px 20px', 
+    <div style={{
+      background: '#003d71',
+      borderRadius: '12px',
+      padding: '25px 20px',
       color: '#fff',
       height: '100%',
       display: 'flex',
@@ -17,9 +18,9 @@ export default async function LatestArticlesSidebar() {
       fontFamily: 'Arial, sans-serif'
     }}>
       {/* HEADER */}
-      <div style={{ 
-        borderBottom: '2px solid #ffcc00', 
-        paddingBottom: '10px', 
+      <div style={{
+        borderBottom: '2px solid #ffcc00',
+        paddingBottom: '10px',
         marginBottom: '20px',
         display: 'flex',
         justifyContent: 'space-between',
@@ -34,32 +35,28 @@ export default async function LatestArticlesSidebar() {
       {/* LIST ARTIKEL DARI CMS */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         {articles.map((item: any) => (
-          <Link 
-            href={`/artikel/${item.slug}`} 
-            key={item._id} 
-            style={{ 
-              textDecoration: 'none', 
-              color: '#fff', 
+          <Link
+            href={postHref(item)}
+            key={item._id}
+            style={{
+              textDecoration: 'none',
+              color: '#fff',
               display: 'block',
               paddingBottom: '12px',
               borderBottom: '1px solid rgba(255,255,255,0.1)'
             }}
           >
-            <h5 style={{ 
-              fontSize: '14px', 
-              fontWeight: '600', 
-              lineHeight: '1.4', 
+            <h5 style={{
+              fontSize: '14px',
+              fontWeight: '600',
+              lineHeight: '1.4',
               margin: '0 0 5px 0'
             }}>
               {item.title}
-            </h5> 
+            </h5>
             <span style={{ fontSize: '11px', opacity: 0.7 }}>
               {/* Format tanggal agar user-friendly */}
-              {new Date(item.publishedAt).toLocaleDateString('id-ID', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-              })}
+              {formatDate(item.publishedAt)}
             </span>
           </Link>
         ))}
@@ -67,7 +64,7 @@ export default async function LatestArticlesSidebar() {
 
       {/* FOOTER LINK */}
       <div style={{ marginTop: 'auto', paddingTop: '20px' }}>
-        <Link href="/artikel" style={{ 
+        <Link href="/artikel" style={{
           display: 'block',
           textAlign: 'center',
           backgroundColor: 'rgba(255,255,255,0.1)',
