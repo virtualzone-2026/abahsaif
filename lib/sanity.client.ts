@@ -1,8 +1,9 @@
-import { createClient } from "next-sanity";
-
+import { createClient } from "@sanity/client";
 export const client = createClient({
-  projectId: "v9y48nrd", // Ganti dengan Project ID Sanity Anda
-  dataset: "production",        // Biasanya "production"
-  apiVersion: "2024-01-01",     // Gunakan tanggal hari ini atau versi terbaru
-  useCdn: false,                // Set ke false agar data selalu terbaru (fresh)
+  projectId: "v9y48nrd",
+  dataset: "production",
+  apiVersion: "2024-01-01",
+  useCdn: false,
+  perspective: "published",
+  requestTagPrefix: "abahsaif",
 });

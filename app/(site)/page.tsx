@@ -8,7 +8,7 @@ import LatestPosts from "@/components/LatestPosts";
 import KhutbahSidebar from "@/components/KhutbahSidebar";
 import InfoDakwah from "@/components/InfoDakwah";
 
-// Menjamin data dari Project ID: deyoeizv selalu segar
+// Menjamin data dari Project Sanity selalu segar
 export const dynamic = 'force-dynamic';
 export const revalidate = 0; 
 
@@ -17,7 +17,7 @@ export default async function Home() {
   const khutbahData = await getKhutbahPosts() || [];
 
   return (
-    <div className="container" style={{ margin: '0 auto', maxWidth: '1200px', padding: '0 20px' }}>
+    <main className="container" style={{ margin: '0 auto', maxWidth: '1200px', padding: '0 20px' }}>
       
       {/* 1. TOP NEWS (HIDDEN ON MOBILE) */}
       <div className="hide-on-mobile">
@@ -31,10 +31,10 @@ export default async function Home() {
         gap: '40px', 
         marginTop: '25px' 
       }}>
-        <main>
+        <section>
           {/* Headline Tetap Tampil di HP sebagai berita utama */}
           <Headline />
-        </main>
+        </section>
         
         {/* POPULAR SIDEBAR (HIDDEN ON MOBILE) */}
         <aside className="hide-on-mobile">
@@ -91,6 +91,6 @@ export default async function Home() {
           .bottom-layout-grid aside { order: 2; }
         }
       `}} />
-    </div>
+    </main>
   );
 }
